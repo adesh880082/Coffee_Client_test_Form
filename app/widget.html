@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant Quote — Coffee Catering</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="widget-wrapper">
+  <div class="card" id="quoteCard">
+
+    <!-- Step progress indicator (visible for step1-step4 only) -->
+    <div class="progress-container" id="progressContainer" hidden>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-dots" aria-hidden="true">
+          <span class="dot" data-dot="1"></span>
+          <span class="dot" data-dot="2"></span>
+          <span class="dot" data-dot="3"></span>
+          <span class="dot" data-dot="4"></span>
+        </div>
+      </div>
+      <p class="progress-label" id="progressLabel">Step 1 of 4</p>
+    </div>
+
+    <!-- ============ LANDING SCREEN ============ -->
+    <section class="screen active" data-screen="landing" id="screen-landing" aria-label="Instant quote start">
+      <div class="landing-illustration" aria-hidden="true">
+        <div class="coffee-illustration">
+          <span class="coffee-emoji">☕</span>
+          <div class="steam"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <p class="illustration-caption">
+        <strong>One Professional Barista</strong><br>
+        Serving espresso, latte, cappuccino and more.
+      </p>
+
+      <div class="landing-selector-block">
+        <p class="landing-label">I Want&hellip;</p>
+        <div class="quantity-selector" data-field="hours">
+          <button type="button" class="qty-btn qty-minus" data-target="hours" aria-label="Decrease hours of service">&minus;</button>
+          <div class="qty-display">
+            <span class="qty-value" id="hoursValue">2</span>
+            <span class="qty-unit">Hours</span>
+          </div>
+          <button type="button" class="qty-btn qty-plus" data-target="hours" aria-label="Increase hours of service">+</button>
+        </div>
+        <p class="qty-label">Hours of Service</p>
+      </div>
+
+      <div class="landing-selector-block">
+        <p class="landing-label">For&hellip;</p>
+        <div class="quantity-selector" data-field="guests">
+          <button type="button" class="qty-btn qty-minus" data-target="guests" aria-label="Decrease number of guests">&minus;</button>
+          <div class="qty-display">
+            <span class="qty-value" id="guestsValue">100</span>
+            <span class="qty-unit">Guests</span>
+          </div>
+          <button type="button" class="qty-btn qty-plus" data-target="guests" aria-label="Increase number of guests">+</button>
+        </div>
+        <p class="qty-label">Guests to Serve</p>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="ctaGetQuote">
+        Get My Instant Quote <span aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <!-- ============ STEP 1 — EVENT ADDRESS ============ -->
+    <section class="screen" data-screen="step1" id="screen-step1" aria-label="Event address">
+      <h2 class="step-heading">Your Event Address</h2>
+
+      <div class="form-group">
+        <label for="eventAddress" class="sr-only">Event address</label>
+        <div class="input-icon-wrap">
+          <i class="fa-solid fa-location-dot input-icon" aria-hidden="true"></i>
+          <input type="text" id="eventAddress" name="eventAddress" class="input-field input-search"
+                 placeholder="Type your event address..." autocomplete="off"
+                 aria-describedby="addressHelper addressError">
+        </div>
+        <p class="helper-text" id="addressHelper">Don't know the exact address? Enter ZIP code or nearest city.</p>
+        <p class="error-text" id="addressError" role="alert"></p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="step1Back">Back</button>
+        <button type="button" class="btn btn-primary" id="step1Continue">Continue</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 2 — DATE & TIME ============ -->
+    <section class="screen" data-screen="step2" id="screen-step2" aria-label="Event date and time">
+      <h2 class="step-heading">Date &amp; Time</h2>
+
+      <div class="form-group">
+        <label for="eventDate">Event Date <span class="required-mark">*</span></label>
+        <input type="date" id="eventDate" name="eventDate" class="input-field" aria-describedby="eventDateError">
+        <p class="error-text" id="eventDateError" role="alert"></p>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="multipleDays" name="multipleDays">
+          <span>Multiple Days Service</span>
+        </label>
+      </div>
+
+      <div class="conditional-field" id="endDateGroup">
+        <div class="form-group">
+          <label for="endDate">End Date</label>
+          <input type="date" id="endDate" name="endDate" class="input-field" aria-describedby="endDateError">
+          <p class="error-text" id="endDateError" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="startTime">Start Time</label>
+          <select id="startTime" name="startTime" class="input-field select-field"></select>
+        </div>
+        <div class="form-group">
+          <label class="sr-only">AM or PM</label>
+          <div class="meridiem-toggle" role="group" aria-label="AM or PM">
+            <button type="button" class="meridiem-btn active" data-meridiem="AM" aria-pressed="true">AM</button>
+            <button type="button" class="meridiem-btn" data-meridiem="PM" aria-pressed="false">PM</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-block" id="checkAvailabilityBtn">
+        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Check Availability
+      </button>
+
+      <div class="banner banner-warning" id="serviceAreaBanner" role="alert" hidden>
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p>Your location is outside our standard service area. Additional travel charges may apply.</p>
+        <button type="button" class="banner-close" id="serviceAreaBannerClose" aria-label="Dismiss notice">&times;</button>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="step2Back">Back</button>
+        <button type="button" class="btn btn-primary" id="step2Continue">Continue</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 3 — CONTACT INFORMATION ============ -->
+    <section class="screen" data-screen="step3" id="screen-step3" aria-label="Contact information">
+      <h2 class="step-heading">Contact Information</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required-mark">*</span></label>
+          <input type="text" id="firstName" name="firstName" class="input-field" aria-describedby="firstNameError">
+          <p class="error-text" id="firstNameError" role="alert"></p>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required-mark">*</span></label>
+          <input type="text" id="lastName" name="lastName" class="input-field" aria-describedby="lastNameError">
+          <p class="error-text" id="lastNameError" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="required-mark">*</span></label>
+        <input type="email" id="email" name="email" class="input-field" aria-describedby="emailError">
+        <p class="error-text" id="emailError" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone <span class="required-mark">*</span></label>
+        <input type="tel" id="phone" name="phone" class="input-field" aria-describedby="phoneError">
+        <p class="error-text" id="phoneError" role="alert"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" class="input-field">
+      </div>
+
+      <div class="form-group">
+        <label for="eventType">Event Type</label>
+        <select id="eventType" name="eventType" class="input-field select-field">
+          <option value="">Select event type&hellip;</option>
+          <option value="Corporate">Corporate</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Birthday">Birthday</option>
+          <option value="Conference">Conference</option>
+          <option value="Trade Show">Trade Show</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="instructions">Special Instructions</label>
+        <textarea id="instructions" name="instructions" class="input-field textarea-field" rows="3"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="step3Back">Back</button>
+        <button type="button" class="btn btn-primary" id="step3ViewQuote">View My Quote</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 4 — QUOTE SUMMARY ============ -->
+    <section class="screen" data-screen="step4" id="screen-step4" aria-label="Quote summary">
+      <h2 class="step-heading">Your Quote Summary</h2>
+
+      <dl class="summary-list">
+        <div class="summary-row"><dt>Hours</dt><dd id="summaryHours">&mdash;</dd></div>
+        <div class="summary-row"><dt>Guests</dt><dd id="summaryGuests">&mdash;</dd></div>
+        <div class="summary-row"><dt>Address</dt><dd id="summaryAddress">&mdash;</dd></div>
+        <div class="summary-row"><dt>Date</dt><dd id="summaryDate">&mdash;</dd></div>
+        <div class="summary-row"><dt>Time</dt><dd id="summaryTime">&mdash;</dd></div>
+        <div class="summary-row"><dt>Estimated Baristas</dt><dd id="summaryBaristas">&mdash;</dd></div>
+        <div class="summary-row"><dt>Travel Fee</dt><dd id="summaryTravelFee">&mdash;</dd></div>
+        <div class="summary-row summary-divider"><dt>Subtotal</dt><dd id="summarySubtotal">&mdash;</dd></div>
+        <div class="summary-row"><dt>Taxes</dt><dd id="summaryTaxes">&mdash;</dd></div>
+        <div class="summary-row summary-total"><dt>Estimated Total</dt><dd id="summaryTotal">&mdash;</dd></div>
+      </dl>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="step4Back">Back</button>
+        <button type="button" class="btn btn-primary" id="step4BookNow">Book Now</button>
+      </div>
+    </section>
+
+    <!-- ============ SUCCESS SCREEN ============ -->
+    <section class="screen" data-screen="success" id="screen-success" aria-label="Request received">
+      <div class="success-icon" aria-hidden="true"><i class="fa-solid fa-mug-hot"></i></div>
+      <h2 class="step-heading center">Thank You!</h2>
+      <p class="success-text">Your request has been received.<br>We'll confirm availability shortly.</p>
+      <p class="status-text" id="successStatus" role="status"></p>
+
+      <div class="btn-stack">
+        <button type="button" class="btn btn-outline btn-block" id="downloadQuoteBtn">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Download Quote
+        </button>
+        <button type="button" class="btn btn-primary btn-block" id="bookEventBtn">Book Event</button>
+        <button type="button" class="btn btn-secondary btn-block" id="backHomeBtn">Back Home</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/validation.js"></script>
+<script src="js/quote.js"></script>
+<script src="js/stepper.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

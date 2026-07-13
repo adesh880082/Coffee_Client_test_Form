@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Responsive breakpoints — Coffee Instant Quote Widget
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .widget-wrapper {
+    padding: 0;
+  }
+
+  .card {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    padding: 20px;
+    box-shadow: none;
+  }
+
+  .step-heading {
+    font-size: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .btn-row {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .qty-value {
+    font-size: 24px;
+  }
+
+  .summary-row.summary-total dt,
+  .summary-row.summary-total dd {
+    font-size: 19px;
+  }
+}
